@@ -40,6 +40,16 @@ lint rule or delete a test to get a green run. Report what fails instead.
   called `pack:dir`. Don't name scripts after Yarn commands.
 - Version constraints: TypeScript below 6.1; `@types/node` on 24.x to match the
   runtime; Electron on an exact version.
+- `resolutions` in the root `package.json` force patched versions of
+  electron-builder's dependencies, which have security advisories that no
+  release in electron-builder 26's ranges fixes: `tar` 8, `@electron/asar` 4
+  (which brings `glob` 14) and `minimatch` 11. Only build tools use them;
+  nothing ships in the app. electron-builder's calls work with them, and the
+  packaged app is the same file for file. node-gyp's download path doesn't
+  work with `tar` 8, but it only runs to compile native modules, and the
+  app has none. Before adding a native module, check `yarn dist:desktop`.
+  Remove each override once electron-builder's own ranges allow a patched
+  version.
 
 ## Where code goes
 
